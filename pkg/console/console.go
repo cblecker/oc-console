@@ -12,6 +12,7 @@ import (
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
 
 	"k8s.io/cli-runtime/pkg/genericclioptions"
+	"k8s.io/cli-runtime/pkg/genericiooptions"
 
 	"k8s.io/client-go/kubernetes"
 	"k8s.io/client-go/rest"
@@ -52,11 +53,11 @@ type ConsoleCmdOptions struct { //nolint:golint
 
 	context context.Context
 
-	genericclioptions.IOStreams
+	genericiooptions.IOStreams
 }
 
 // NewConsoleCmdOptions provides an instance of ConsoleCmdOptions with default values
-func NewConsoleCmdOptions(streams genericclioptions.IOStreams) *ConsoleCmdOptions {
+func NewConsoleCmdOptions(streams genericiooptions.IOStreams) *ConsoleCmdOptions {
 	return &ConsoleCmdOptions{
 		configFlags: genericclioptions.NewConfigFlags(false),
 
@@ -67,7 +68,7 @@ func NewConsoleCmdOptions(streams genericclioptions.IOStreams) *ConsoleCmdOption
 }
 
 // NewCmdConsoleConfig provides a cobra command wrapping ConsoleCmdOptions
-func NewCmdConsoleConfig(streams genericclioptions.IOStreams) *cobra.Command {
+func NewCmdConsoleConfig(streams genericiooptions.IOStreams) *cobra.Command {
 	o := NewConsoleCmdOptions(streams)
 
 	callingBinary := getCallingBinary()
